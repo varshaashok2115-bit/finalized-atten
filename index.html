@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Student Attendance System</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>📘 Student Attendance System</h1>
+
+    <!-- LOGIN SELECTION -->
+    <section id="homeCard" class="card">
+      <button id="studentLoginBtn" class="btn">Student Login</button>
+      <button id="teacherLoginBtn" class="btn">Teacher Login</button>
+    </section>
+
+    <!-- STUDENT LOGIN -->
+    <section id="studentLoginSection" class="card" style="display:none;">
+      <h2>Student Login</h2>
+      <label for="studentSelect">Select Student</label>
+      <select id="studentSelect">
+        <option value="">-- Select Student --</option>
+      </select>
+
+      <div class="row">
+        <button id="studentLoginConfirm" class="btn">Login</button>
+        <button id="backToHome1" class="btn alt">Back</button>
+      </div>
+    </section>
+
+    <!-- STUDENT MARK -->
+    <section id="studentSection" class="card" style="display:none;">
+      <h2>Mark Attendance</h2>
+      <p id="studentInfo" class="muted"></p>
+      <p id="locationMessage" class="muted">Checking location...</p>
+
+      <div class="attendance-row">
+        <label><input type="radio" name="status" value="Present"> Present</label>
+        <label><input type="radio" name="status" value="Absent"> Absent</label>
+      </div>
+
+      <div class="row">
+        <button id="markAttendanceBtn" class="btn">Submit Attendance</button>
+        <button id="logoutStudent" class="btn alt">Logout</button>
+      </div>
+    </section>
+
+    <!-- TEACHER LOGIN -->
+    <section id="teacherLoginSection" class="card" style="display:none;">
+      <h2>Teacher Login</h2>
+      <input type="password" id="teacherPassword" placeholder="Enter password" />
+      <div class="row">
+        <button id="teacherLoginConfirm" class="btn">Login</button>
+        <button id="backToHome2" class="btn alt">Back</button>
+      </div>
+    </section>
+
+    <!-- TEACHER DASHBOARD -->
+    <section id="teacherSection" class="card wide" style="display:none;">
+      <h2>Attendance Report</h2>
+
+      <div class="filters">
+        <label>From: <input type="date" id="fromDate" /></label>
+        <label>To: <input type="date" id="toDate" /></label>
+        <button id="filterBtn" class="btn small">Filter</button>
+        <button id="todayBtn" class="btn small alt">Today</button>
+      </div>
+
+      <div class="controls">
+        <button id="downloadCsvBtn" class="btn small">Download CSV</button>
+        <button id="clearDataBtn" class="btn small warn">Clear All Data</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="reportTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Register No</th>
+              <th>Type</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <p id="summary" class="summary"></p>
+      <div class="row">
+        <button id="logoutTeacher" class="btn alt">Logout</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

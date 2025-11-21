@@ -1,0 +1,62 @@
+/* ====== Basic reset & layout ====== */
+:root{
+  --blue:#007bff;
+  --blue-dark:#0056b3;
+  --danger:#dc3545;
+  --muted:#6b7280;
+  --card-bg:#fff;
+  --page-bg:#f4f6f8;
+  --max-width:1100px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;}
+body{background:var(--page-bg);color:#111;padding:20px;}
+
+/* container */
+.container{max-width:var(--max-width);margin:0 auto;}
+h1{text-align:center;margin:6px 0 18px 0;font-size:24px}
+.card{background:var(--card-bg);border-radius:12px;box-shadow:0 6px 20px rgba(15,23,42,0.06);padding:18px;margin:14px auto;max-width:720px}
+.card.wide{max-width:var(--max-width);}
+
+/* buttons */
+.btn{background:var(--blue);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600;margin:6px 6px 0 0}
+.btn.small{padding:8px 10px;font-size:14px}
+.btn.alt{background:#f3f4f6;color:#111;border:1px solid #e5e7eb}
+.btn.warn{background:var(--danger);}
+
+/* layout helpers */
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.controls{display:flex;gap:10px;align-items:center;margin-top:8px}
+.muted{color:var(--muted)}
+
+/* selects & inputs */
+select,input[type="password"],input[type="date"]{
+  padding:8px;border-radius:8px;border:1px solid #e6e7eb;font-size:15px;margin-top:8px;width:100%;
+}
+select{width:100%;}
+
+/* attendance row */
+.attendance-row{display:flex;gap:20px;align-items:center;justify-content:center;margin:12px 0}
+.attendance-row label{font-weight:600}
+
+/* table */
+.table-wrap{overflow-x:auto;margin-top:12px}
+#reportTable{width:100%;border-collapse:collapse;margin-top:10px}
+#reportTable th,#reportTable td{padding:10px;border:1px solid #e9ecef;text-align:center;background:#fff}
+#reportTable th{background:var(--blue);color:#fff;font-weight:700}
+
+/* status colors */
+.present{color:green;font-weight:700}
+.absent{color:var(--danger);font-weight:700}
+
+/* summary */
+.summary{margin-top:12px;font-weight:700;color:var(--muted)}
+
+/* responsive */
+@media (max-width:720px){
+  .card{padding:14px}
+  .filters{flex-direction:column;align-items:flex-start}
+  select,input[type="password"],input[type="date"]{width:100%}
+}
